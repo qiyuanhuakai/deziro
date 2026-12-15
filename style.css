@@ -26,6 +26,36 @@ a,button,.card,.logo{transition:color .22s,background-color .22s,transform .3s,b
 .wrap{width:min(1184px,88%);margin-inline:auto}
 .skip{position:absolute;z-index:20;left:10px;top:8px;transform:translateY(-150%);background:var(--paper);padding:8px}
 .skip:focus{transform:none}
+.campaign{
+  --tint:#4042c5;
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  padding:7px 16px;min-height:44px;font-size:.875rem;line-height:1.55;
+  background:linear-gradient(110deg,#d3edff,#edf4ff 35%,#edeaff 70%,#e9dcff);
+  border-bottom:1px solid var(--line);
+}
+.dark .campaign{--tint:#c4c8ff;background:linear-gradient(110deg,#173458,#1d2748 35%,#242547 70%,#3b2c61)}
+.campaign::before,.campaign::after{
+  content:"";position:absolute;z-index:-1;width:32%;height:180%;border-radius:50%;
+  border:1px solid #ffffff8c;box-shadow:0 0 0 7px #ffffff17;transform:rotate(-12deg);
+}
+.campaign::before{right:calc(50% + 300px);bottom:-100%}
+.campaign::after{left:calc(50% + 300px);top:-100%}
+.campaign strong{display:inline-flex;align-items:center;gap:8px;color:var(--tint);letter-spacing:.02em}
+.campaign svg{width:18px;height:18px;transition:transform .3s ease}
+.slogan{border-left:1px solid #828aca66;padding-left:18px}
+.campaign .read{padding:3px 12px;border:1px solid #9199ed55;border-radius:10px;color:var(--tint);font-weight:600;font-size:.8125rem;background:#ffffff4d;transition:background-color .25s}
+.dark .campaign .read{background:#ffffff0a}
+.campaign:focus-visible{outline-offset:-3px}
+.campaign:is(:hover,:focus-visible) .read{background:var(--paper)}
+.campaign:is(:hover,:focus-visible) svg{transform:rotate(-9deg)}
+@media(max-width:600px){
+  .campaign{display:grid;grid-template-columns:auto auto;gap:3px 14px;text-align:center;padding:7px 10px 9px}
+  .campaign .read{grid-area:1/2;justify-self:end;padding:2px 9px}
+  .slogan{grid-column:1/-1;border:0;padding:0;font-size:.8125rem}
+  .campaign::before{right:calc(50% + 140px)}
+  .campaign::after{left:calc(50% + 140px)}
+}
 header{position:sticky;top:0;background:var(--glass);backdrop-filter:blur(24px);border-bottom:1px solid var(--line);z-index:5}
 .bar,nav,.brand,.tools,.github,.actions,.btn,.heading,.identity,.bottom,.systems,.seg,.selects,.build,.line,footer .wrap,.sources,.sources a,.sample,.command{display:flex;align-items:center}
 .bar,.heading,.bottom,.line,.sample{justify-content:space-between}
