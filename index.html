@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deziro · 桌面工具与创作套件</title>
-  <meta name="description" content="了解并下载 DezirClip、DeziroTransito、DeziroMenu、Dezirobroso、DeziroJoy 和 Deziro UI。剪贴板、文件中转、搜索、绘画、手柄映射与桌面组件库。">
+  <meta name="description" content="浏览 Deziro 系列产品，下载剪贴板、文件中转、搜索、绘画、屏幕批注、交互演示和手柄映射工具，或接入 Deziro UI。">
   <meta property="og:title" content="Deziro · 桌面工具与创作套件">
-  <meta property="og:image" content="https://qiyuanhuakai.github.io/deziro/assets/sky.webp">
+  <meta property="og:image" content="https://deziro.qiyuaner.moe/assets/sky.webp">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/sky.webp" as="image">
   <script>try{if(localStorage.getItem('deziro-dark')==='true') document.documentElement.classList.add('dark')}catch{}</script>
-  <link rel="stylesheet" href="style.css?v=20261215-open">
-  <script defer src="products.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="products.js?v=2"></script>
+  <script defer src="releases.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -51,7 +52,7 @@
       <div class="wrap">
         <h1 id="title">Deziro</h1>
         <p class="tagline">桌面工具与创作套件</p>
-        <p class="intro">从剪贴板、文件中转和本地搜索，到像素绘画、手柄映射与界面开发。六款工具，各自独立，按需选用。</p>
+        <p class="intro">复制、找文件、在屏幕上批注，或把画稿和演示做成交互作品。按用途选一款 Deziro 工具。</p>
         <div class="actions"><a class="btn primary" href="#products"><svg><use href="#grid"/></svg>浏览产品</a><a class="btn glass" href="#downloads"><svg><use href="#download"/></svg>下载中心</a></div>
       </div>
     </section>
@@ -63,12 +64,12 @@
     <section id="downloads" class="block wrap">
       <div class="heading"><h2>下载中心</h2><div class="selects" id="platform"></div></div>
       <div id="packages" aria-live="polite"></div>
-      <p class="hint">安装包由各项目的 GitHub Releases 提供。点击版本号可查看发布说明、其他格式和校验文件。</p>
+      <p class="hint">版本和安装包每天从 GitHub Releases 同步。点击版本号可查看发布说明、其他格式和校验文件。</p>
     </section>
     <section class="block wrap faq" id="faq">
       <h2>常见问题</h2>
       <div>
-        <details><summary>需要一起安装吗？</summary><p>五款桌面应用都可以单独安装。Deziro UI 是开发用的组件库，使用其他产品时无需另行安装。</p></details>
+        <details><summary>需要一起安装吗？</summary><p>每款桌面应用都可以单独安装。Deziro UI 是开发用的组件库，使用其他产品时无需另行安装。</p></details>
         <details><summary>怎样选择 x64 和 ARM64？</summary><p>在 Windows「设置 → 系统 → 系统信息」里查看系统类型。大部分 Intel 和 AMD 电脑选择 x64，搭载骁龙处理器的 Windows 电脑通常选择 ARM64。Mac 在「关于本机」里查看芯片。Linux 可运行 <code>uname -m</code>，x86_64 对应 x64，aarch64 对应 ARM64。</p></details>
         <details><summary>DezirClip 的两个桌面版本有什么区别？</summary><p>MyGo Native 直接绘制原生界面，Tauri 使用系统 WebView。Windows 和 Linux 的两个版本共用本机历史，安装其中一个就够了。下载中心提供 MyGo Native，<a href="https://github.com/qiyuanhuakai/dezirclip/releases/latest">正式发布页</a>也可找到 Tauri 版。macOS 目前提供原生预览版。</p></details>
         <details><summary>在哪里反馈问题或提出建议？</summary><p>打开产品详情，点击「源代码」进入对应仓库，在 Issues 中附上系统版本、产品版本和复现步骤。提交截图前，请遮住剪贴板内容、文件路径等私人信息。</p></details>
