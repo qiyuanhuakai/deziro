@@ -1,0 +1,99 @@
+[
+  {
+    "id": "dezirclip",
+    "stableOnly": true,
+    "downloads": {
+      "windows": {
+        "format": "exe",
+        "variant": "MyGo",
+        "files": ["DezirClip-{tag}-windows-x64-MyGo-setup.exe", "DezirClip-{tag}-windows-arm64-MyGo-setup.exe"]
+      },
+      "mac": {
+        "format": "dmg",
+        "variant": "MyGo",
+        "files": ["DezirClip-MyGo_{version}_x86_64.dmg", "DezirClip-MyGo_{version}_aarch64.dmg"]
+      },
+      "linux": {
+        "format": "AppImage",
+        "variant": "MyGo",
+        "files": ["DezirClip-MyGo_{version}_amd64.AppImage", "DezirClip-MyGo_{version}_aarch64.AppImage"]
+      }
+    }
+  },
+  {
+    "id": "dezirotransito",
+    "downloads": {
+      "windows": {
+        "format": "exe"
+      },
+      "mac": {
+        "format": "dmg"
+      },
+      "linux": {
+        "format": "deb"
+      }
+    }
+  },
+  {
+    "id": "deziromenu",
+    "downloads": {
+      "windows": {
+        "format": "exe"
+      },
+      "linux": {
+        "format": "deb"
+      }
+    }
+  },
+  {
+    "id": "dezirobroso",
+    "downloads": {
+      "windows": {
+        "format": "exe"
+      }
+    }
+  },
+  {
+    "id": "dezirocanvas",
+    "downloads": {
+      "windows": {
+        "format": "zip"
+      },
+      "mac": {
+        "format": "tar.gz"
+      },
+      "linux": {
+        "format": "tar.gz"
+      }
+    }
+  },
+  {
+    "id": "deziroslides",
+    "demoAsset": "DeziroSlides-demo.html",
+    "downloads": {
+      "windows": {
+        "format": "exe"
+      },
+      "linux": {
+        "format": "deb"
+      }
+    }
+  },
+  {
+    "id": "dezirojoy",
+    "downloads": {
+      "windows": {
+        "format": "exe",
+        "preview": true
+      },
+      "linux": {
+        "format": "AppImage",
+        "preview": true
+      }
+    }
+  },
+  {
+    "id": "deziro-ui",
+    "examples": true
+  }
+]

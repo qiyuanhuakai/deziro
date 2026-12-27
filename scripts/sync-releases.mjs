@@ -1,15 +1,18 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { runInNewContext } from 'node:vm';
 
-const source = await readFile(new URL('../products.js', import.meta.url), 'utf8');
-const products = runInNewContext(source + '\nproducts');
+const products = JSON.parse(await readFile(new URL('../manual-downloads.json', import.meta.url), 'utf8'));
+if (!Array.isArray(products) || products.length === 0 ||
+    products.some(({id}) => typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(id)) ||
+    new Set(products.map(p => p.id)).size !== products.length) {
+  throw new Error('Invalid manual download list');
+}
 const api = 'https://api.github.com/repos/qiyuanhuakai/';
 const architecturePatterns = [/(?:^|[-_])(?:x86_64|amd64|x64)(?=[-_.]|$)/i, /(?:^|[-_])(?:aarch64|arm64)(?=[-_.]|$)/i];
 
 async function request(id, path, allowMissing = false) {
   const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
-  const response = await fetch(api + id + path, { headers, signal: AbortSignal.timeout(20000) });
+  const response = await fetch(api + id + path, { headers, redirect: 'error', signal: AbortSignal.timeout(20000) });
   if (allowMissing && response.status === 404) return null;
   if (!response.ok) throw new Error(`${id}${path}: HTTP ${response.status}`);
   return response.json();
@@ -22,6 +25,10 @@ function pickAsset(release, system, rule, architecture) {
     const lower = name.toLowerCase();
     if (!lower.endsWith('.' + rule.format.toLowerCase()) || !architecturePatterns[architecture].test(name)) return false;
     if (rule.variant && !name.includes(rule.variant)) return false;
+    if (rule.files) {
+      const expected = rule.files[architecture].replace('{tag}', release.tag_name).replace('{version}', release.tag_name.replace(/^v/, ''));
+      if (name !== expected) return false;
+    }
     if (rule.format === 'exe') return /[-_]setup(?=[-_.])/i.test(name);
     if (rule.format === 'zip') return /[-_](?:win|windows)[-_.]/i.test(name);
     if (rule.format === 'tar.gz') return (system === 'mac' ? /[-_](?:darwin|macos)[-_.]/i : /[-_]linux[-_.]/i).test(name);
@@ -32,7 +39,10 @@ function pickAsset(release, system, rule, architecture) {
 async function syncProduct(product) {
   const {id, downloads} = product;
   const latest = await request(id, '/releases/latest', true);
-  const stable = published(latest) && !latest.prerelease ? latest : null;
+  // Manual Native links use only final release filenames. An RC is never a
+  // substitute, even if the release was mistakenly marked stable.
+  const stable = published(latest) && latest.prerelease === false &&
+    (!product.stableOnly || /^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(latest.tag_name)) ? latest : null;
   const builds = Object.fromEntries(Object.keys(downloads || {}).map(system => [system, [null, null]]));
   const demo = product.demoAsset && stable && files(stable).find(file => file.name === product.demoAsset);
   const react = product.examples && stable && files(stable).find(file => /^deziro-ui-react-.*\.tgz$/.test(file.name));
@@ -52,7 +62,7 @@ async function syncProduct(product) {
     }
   }
   if (stable) match(stable);
-  if (Object.entries(downloads || {}).some(([system, rule]) => rule.preview && builds[system].includes(null))) {
+  if (!product.stableOnly && Object.entries(downloads || {}).some(([system, rule]) => rule.preview && builds[system].includes(null))) {
     for (let page = 1; page <= 5; page++) {
       const releases = await request(id, '/releases?per_page=100&page=' + page);
       for (const release of releases) {

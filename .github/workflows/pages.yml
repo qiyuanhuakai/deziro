@@ -13,27 +13,50 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
       - name: Prepare site and sync releases
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
+          node --test scripts/canvas-downloads.test.mjs
           mkdir _site
           cp -r index.html style.css products.js app.js assets .nojekyll CNAME _site/
           node scripts/sync-releases.mjs _site/releases.js
-      - uses: actions/upload-pages-artifact@v4
+      - name: Stage authenticated update catalogs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DZ_TAG: ${{ vars.DZ_RELEASE_TAG }}
+          DZ_SHA: ${{ vars.DZ_LINUX_AMD64_SHA256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$DZ_TAG" && -z "$DZ_SHA" ]]; then
+            node scripts/prepare-updates.mjs _site --static-only
+            exit 0
+          fi
+          [[ "$DZ_TAG" =~ ^v[0-9A-Za-z._-]+$ && "$DZ_SHA" =~ ^[0-9a-f]{64}$ ]]
+          export DZ_BIN="$RUNNER_TEMP/dz"
+          curl --fail --silent --show-error --location --max-redirs 5 \
+            --max-time 120 --proto '=https' --proto-redir '=https' \
+            "https://github.com/qiyuanhuakai/dezirosdk/releases/download/$DZ_TAG/dz-linux-amd64" -o "$DZ_BIN"
+          printf '%s  %s\n' "$DZ_SHA" "$DZ_BIN" | sha256sum --check --strict -
+          chmod 700 "$DZ_BIN"
+          node scripts/prepare-updates.mjs _site --check-releases --report "$RUNNER_TEMP/updates.json"
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: _site
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
@@ -41,5 +64,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         id: deployment

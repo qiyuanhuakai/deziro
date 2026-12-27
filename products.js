@@ -2,17 +2,18 @@
 const products = [
   {
     id:'dezirclip', name:'DezirClip', icon:'clip.png', type:'剪贴板管理',
+    exactArch:true, migrationTag:'v0.3.3',
     description:'搜索剪贴板里的文字、图片和文件，把常用内容置顶，再粘贴回原来的窗口。',
     features:[
       ['找回上一条复制记录','按内容或类型查找，给常用片段加标签，把总要用到的地址和模板置顶。'],
       ['粘贴回原来的位置','打开历史面板选中条目，送回刚才的输入框。系统权限不足时可以先复制，再手动粘贴。'],
-      ['选择界面','Windows 和 Linux 可选原生版或 Tauri 版。macOS 原生版从菜单栏打开。']
+      ['转到 MyGo Native','v0.3.3 是最后一版 Tauri。换用原生版前，请先备份数据，关闭旧版自启并从托盘退出。早期 MyGo 用户请先更新到 v0.3.3。']
     ],
     shot:'clipboard.png', caption:'MyGo Native 版的剪贴板历史与分类筛选',
     doc:'blob/master/README.zh-CN.md',
     downloads:{
       windows:{format:'exe',variant:'MyGo',note:'MyGo Native'},
-      mac:{format:'dmg',variant:'MyGo',note:'MyGo Native',preview:true},
+      mac:{format:'dmg',variant:'MyGo',note:'MyGo Native'},
       linux:{format:'AppImage',variant:'MyGo',note:'MyGo Native'}
     }
   },

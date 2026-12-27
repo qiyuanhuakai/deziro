@@ -10,10 +10,10 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/sky.webp" as="image">
   <script>try{if(localStorage.getItem('deziro-dark')==='true') document.documentElement.classList.add('dark')}catch{}</script>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="products.js?v=2"></script>
-  <script defer src="releases.js"></script>
-  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="products.js?v=3"></script>
+  <script defer src="releases.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -71,7 +71,16 @@
       <div>
         <details><summary>需要一起安装吗？</summary><p>每款桌面应用都可以单独安装。Deziro UI 是开发用的组件库，使用其他产品时无需另行安装。</p></details>
         <details><summary>怎样选择 x64 和 ARM64？</summary><p>在 Windows「设置 → 系统 → 系统信息」里查看系统类型。大部分 Intel 和 AMD 电脑选择 x64，搭载骁龙处理器的 Windows 电脑通常选择 ARM64。Mac 在「关于本机」里查看芯片。Linux 可运行 <code>uname -m</code>，x86_64 对应 x64，aarch64 对应 ARM64。</p></details>
-        <details><summary>DezirClip 的两个桌面版本有什么区别？</summary><p>MyGo Native 直接绘制原生界面，Tauri 使用系统 WebView。Windows 和 Linux 的两个版本共用本机历史，安装其中一个就够了。下载中心提供 MyGo Native，<a href="https://github.com/qiyuanhuakai/dezirclip/releases/latest">正式发布页</a>也可找到 Tauri 版。macOS 目前提供原生预览版。</p></details>
+        <details><summary>DeziroCanvas 怎样检查更新？</summary>
+          <p>如果你还在用 v0.1.0 或更早的版本，请先<a href="#dezirocanvas">下载新版</a>，完整解压到新目录。从 v0.1.1 起，打开设置，滚动到「软件更新」并点击「检查更新」。</p>
+          <p>发现新版后，点击「下载并校验」。校验通过后，点「显示文件」，在退出或重新检查前复制或解压临时文件。Canvas 不会自动替换程序。离线时仍可正常书写。</p>
+          <p><a href="https://github.com/qiyuanhuakai/dezirosdk">Deziro SDK</a> 使用应用内置的公钥校验更新目录。手动下载时也可按<a href="https://github.com/qiyuanhuakai/dezirocanvas#独立验证下载">验证说明</a>核对文件来源。</p>
+        </details>
+        <details><summary>DezirClip 的 Tauri 用户怎样转到 MyGo Native？</summary>
+          <p><a href="https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.3">v0.3.3</a> 是最后一版 Tauri，可以继续使用。从 v0.4.0 起，桌面版只提供 MyGo Native。Tauri 的应用内更新不会自动换到原生版。</p>
+          <p>换用原生版时，请在「设置 → 数据管理」备份到新位置，记下数据目录，关闭旧版自启，从托盘退出。按系统和处理器选择 <a href="#dezirclip">MyGo Native 安装包</a>，打开后核对历史、附件和受保护条目。请保留备份，避免同时运行两个版本。</p>
+          <p>已经使用早期 MyGo Native 的用户，请先更新到 v0.3.3，以便通过独立通道接收后续更新。</p>
+        </details>
         <details><summary>在哪里反馈问题或提出建议？</summary><p>打开产品详情，点击「源代码」进入对应仓库，在 Issues 中附上系统版本、产品版本和复现步骤。提交截图前，请遮住剪贴板内容、文件路径等私人信息。</p></details>
       </div>
     </section>

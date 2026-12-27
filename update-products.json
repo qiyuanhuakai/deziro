@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "products": [
+    {
+      "id": "dezirocanvas",
+      "repo": "qiyuanhuakai/dezirocanvas",
+      "name": "DeziroCanvas",
+      "state": "active",
+      "policy": "portable-v1",
+      "targets": [
+        "windows-amd64-portable",
+        "windows-arm64-portable",
+        "linux-amd64-portable",
+        "linux-arm64-portable",
+        "darwin-amd64-portable",
+        "darwin-arm64-portable"
+      ],
+      "preset": "overlay",
+      "docs": "https://github.com/qiyuanhuakai/dezirocanvas#readme"
+    },
+    {
+      "id": "dezirotransito",
+      "repo": "qiyuanhuakai/dezirotransito",
+      "name": "DeziroTransito",
+      "state": "pending",
+      "policy": "mygo-v1",
+      "targets": [
+        "windows-amd64-mygo",
+        "windows-arm64-mygo",
+        "linux-amd64-managed",
+        "linux-arm64-managed",
+        "darwin-amd64-mygo",
+        "darwin-arm64-mygo"
+      ],
+      "preset": "resident",
+      "docs": "https://github.com/qiyuanhuakai/dezirotransito#readme"
+    },
+    {
+      "id": "deziroslides",
+      "repo": "qiyuanhuakai/deziroslides",
+      "name": "DeziroSlides",
+      "state": "pending",
+      "policy": "manifest-proof-v1",
+      "targets": [
+        "windows-amd64-mygo",
+        "windows-arm64-mygo",
+        "linux-amd64-mygo",
+        "linux-arm64-mygo"
+      ],
+      "preset": "workbench",
+      "docs": "https://github.com/qiyuanhuakai/deziroslides#readme"
+    },
+    {
+      "id": "deziromenu",
+      "repo": "qiyuanhuakai/deziromenu",
+      "name": "DeziroMenu",
+      "state": "pending",
+      "policy": "sigstore-v1",
+      "targets": [
+        "windows-amd64-setup",
+        "windows-arm64-setup",
+        "linux-amd64-deb",
+        "linux-arm64-deb"
+      ],
+      "preset": "overlay",
+      "docs": "https://github.com/qiyuanhuakai/deziromenu#readme"
+    },
+    {
+      "id": "dezirobroso",
+      "repo": "qiyuanhuakai/dezirobroso",
+      "name": "Dezirobroso",
+      "state": "pending",
+      "policy": "discovery-v1",
+      "targets": [
+        "windows-amd64-setup"
+      ],
+      "preset": "workbench",
+      "docs": "https://github.com/qiyuanhuakai/dezirobroso#readme"
+    },
+    {
+      "id": "dezirclip",
+      "repo": "qiyuanhuakai/dezirclip",
+      "name": "DezirClip",
+      "state": "pending",
+      "policy": "hybrid-v1",
+      "targets": [
+        "windows-amd64-setup",
+        "windows-arm64-setup",
+        "linux-amd64-appimage",
+        "linux-arm64-appimage",
+        "darwin-amd64-dmg",
+        "darwin-arm64-dmg"
+      ],
+      "preset": "hybrid",
+      "docs": "https://github.com/qiyuanhuakai/dezirclip#readme"
+    }
+  ]
+}

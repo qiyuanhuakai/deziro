@@ -68,19 +68,27 @@ function available(p){return releaseData[p.id]?.builds?.[os]?.[arch];}
 function pkg(p){
   const build = available(p);
   const architecture = (os === 'mac' ? ['Intel','Apple 芯片'] : ['x64','ARM64'])[arch];
+  const migration = p.migrationTag ? external(releaseLink(p,p.migrationTag),'迁移说明','migration') : '';
   if (!build) {
     const tag = releaseData[p.id]?.tag;
+    if (p.exactArch) {
+      return `<div class="build"><div><span role="status">暂无 ${platforms[os]} ${architecture} 安装包</span>${migration}
+        <small>请核对所选架构，或稍后再试。</small></div></div>`;
+    }
     return `<div class="build"><div>${external(releaseLink(p,tag),tag || 'GitHub Releases','version')}<small>请在发布页查看 ${architecture} 安装包</small></div></div>`;
   }
   const rule = p.downloads[os];
   const notes = [rule.note, build.preview && '预览版', architecture].filter(Boolean).join(' · ');
   const format = {exe:'EXE',dmg:'DMG',deb:'DEB',zip:'ZIP','tar.gz':'TAR.GZ',AppImage:'AppImage'}[rule.format];
-  return `<div class="build"><div>${external(releaseLink(p,build.tag),build.tag,'version')}<small>${notes}</small></div>
+  const version = build.tag === p.migrationTag
+    ? external(releaseLink(p,build.tag),build.tag+' <span class="migration">迁移说明</span>','version')
+    : external(releaseLink(p,build.tag),build.tag,'version') + migration;
+  return `<div class="build"><div>${version}<small>${notes}</small></div>
     <a class="btn primary compact" href="${assetLink(p,build)}" aria-label="下载 ${p.name} ${platforms[os]} ${architecture}">${icon('download')}下载 ${format}</a></div>`;
 }
 function renderDownloads(){
   $('#platform').innerHTML=controls();
-  $('#packages').innerHTML=products.filter(p=>p.downloads?.[os] && (available(p) || !releaseData[p.id]?.builds?.[os]?.some(Boolean))).map(p=>`<div class="line">
+  $('#packages').innerHTML=products.filter(p=>p.downloads?.[os] && (p.exactArch || available(p) || !releaseData[p.id]?.builds?.[os]?.some(Boolean))).map(p=>`<div class="line">
     <a class="identity" href="#${p.id}">${logo(p)}<span class="download-name"><strong>${p.name}</strong>${statusBadge(p)}</span></a>${pkg(p)}</div>`).join('') || '<p>当前系统和架构没有匹配的安装包。</p>';
 }
 renderDownloads();
@@ -93,7 +101,7 @@ function renderInstaller(p){
   const supported = Object.fromEntries(Object.keys(p.downloads).map(k=>[k,platforms[k]]));
   if(!supported[os])setOS(Object.keys(supported)[0]);
   const builds = releaseData[p.id]?.builds?.[os];
-  const matches = [0,1].filter(index => builds?.[index]);
+  const matches = [0,1].filter(index => p.exactArch || builds?.[index]);
   if (matches.length && !matches.includes(arch)) arch = matches[0];
   $('#installer').innerHTML=`<div class="selects">${controls(supported,matches.length ? matches : [0,1])}</div>${pkg(p)}
     ${external(repo(p)+'/releases','查看全部版本和安装格式','minor')}`;
