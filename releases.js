@@ -125,41 +125,41 @@ const releases = {
     }
   },
   "dezirocanvas": {
-    "tag": "v0.1.1",
+    "tag": "v0.1.2",
     "builds": {
       "windows": [
         {
-          "tag": "v0.1.1",
-          "file": "deziro-canvas_0.1.1_windows_amd64.zip",
+          "tag": "v0.1.2",
+          "file": "deziro-canvas_0.1.2_windows_amd64.zip",
           "preview": false
         },
         {
-          "tag": "v0.1.1",
-          "file": "deziro-canvas_0.1.1_windows_arm64.zip",
+          "tag": "v0.1.2",
+          "file": "deziro-canvas_0.1.2_windows_arm64.zip",
           "preview": false
         }
       ],
       "mac": [
         {
-          "tag": "v0.1.1",
-          "file": "deziro-canvas_0.1.1_darwin_amd64.tar.gz",
+          "tag": "v0.1.2",
+          "file": "deziro-canvas_0.1.2_darwin_amd64.tar.gz",
           "preview": false
         },
         {
-          "tag": "v0.1.1",
-          "file": "deziro-canvas_0.1.1_darwin_arm64.tar.gz",
+          "tag": "v0.1.2",
+          "file": "deziro-canvas_0.1.2_darwin_arm64.tar.gz",
           "preview": false
         }
       ],
       "linux": [
         {
-          "tag": "v0.1.1",
-          "file": "deziro-canvas_0.1.1_linux_amd64.tar.gz",
+          "tag": "v0.1.2",
+          "file": "deziro-canvas_0.1.2_linux_amd64.tar.gz",
           "preview": false
         },
         {
-          "tag": "v0.1.1",
-          "file": "deziro-canvas_0.1.1_linux_arm64.tar.gz",
+          "tag": "v0.1.2",
+          "file": "deziro-canvas_0.1.2_linux_arm64.tar.gz",
           "preview": false
         }
       ]
